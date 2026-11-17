@@ -1,0 +1,138 @@
+{
+    "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+    "description": "Client hotbar shuffle — after placing a block, switch to another placeable hotbar slot.",
+    "badges": ["client"],
+    "config": {
+        "files": [
+            {
+                "path": "config/config.json",
+                "title": { "en_US": "Shifted Settings", "zh_TW": "Shifted 設定" },
+                "listedOnly": true,
+                "restartRequired": false,
+                "hidden": ["version", "toggleKey"],
+                "sections": [
+                    {
+                        "title": { "en_US": "Hotbar Slots", "zh_TW": "快捷欄欄位" },
+                        "options": [
+                            {
+                                "key": "slotWeight1",
+                                "label": { "en_US": "Slot 1 Weight", "zh_TW": "第 1 格權重" },
+                                "description": { "en_US": "0 locks this slot.", "zh_TW": "設為 0 會鎖定此格。" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight2",
+                                "label": { "en_US": "Slot 2 Weight", "zh_TW": "第 2 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight3",
+                                "label": { "en_US": "Slot 3 Weight", "zh_TW": "第 3 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight4",
+                                "label": { "en_US": "Slot 4 Weight", "zh_TW": "第 4 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight5",
+                                "label": { "en_US": "Slot 5 Weight", "zh_TW": "第 5 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight6",
+                                "label": { "en_US": "Slot 6 Weight", "zh_TW": "第 6 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight7",
+                                "label": { "en_US": "Slot 7 Weight", "zh_TW": "第 7 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight8",
+                                "label": { "en_US": "Slot 8 Weight", "zh_TW": "第 8 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "slotWeight9",
+                                "label": { "en_US": "Slot 9 Weight", "zh_TW": "第 9 格權重" },
+                                "min": 0, "max": 10, "step": 0.1, "format": "%.1f"
+                            },
+                            {
+                                "key": "ignoreNonFullBlocks",
+                                "label": { "en_US": "Ignore Non-Full Blocks", "zh_TW": "忽略非完整方塊" },
+                                "description": {
+                                    "en_US": "Skip slabs, stairs, doors, buttons, etc.",
+                                    "zh_TW": "略過半磚、樓梯、門、按鈕等。"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "title": { "en_US": "Distribution & Pattern", "zh_TW": "分配與圖案" },
+                        "options": [
+                            {
+                                "key": "selectionMode",
+                                "label": { "en_US": "Selection Mode", "zh_TW": "選擇模式" },
+                                "choices": [
+                                    { "value": 0, "label": { "en_US": "Weighted Random", "zh_TW": "加權隨機" } },
+                                    { "value": 1, "label": { "en_US": "Organic Noise", "zh_TW": "有機噪聲" } },
+                                    { "value": 2, "label": { "en_US": "Vertical Gradient", "zh_TW": "垂直漸層" } },
+                                    { "value": 3, "label": { "en_US": "Checkerboard", "zh_TW": "棋盤格" } }
+                                ]
+                            },
+                            {
+                                "key": "noRepeat",
+                                "label": { "en_US": "No-Repeat", "zh_TW": "不連續重複" },
+                                "description": {
+                                    "en_US": "Avoid the same slot twice in a row. Only active when 3+ eligible hotbar blocks (so 2-block checkerboards stay intact).",
+                                    "zh_TW": "避免連續選到同一欄位。僅在有 3 個以上可用快捷欄方塊時生效（兩色棋盤不受影響）。"
+                                }
+                            },
+                            {
+                                "key": "clumpSize",
+                                "label": { "en_US": "Clump / Batch Size", "zh_TW": "叢集大小" },
+                                "min": 1, "max": 8, "step": 1
+                            },
+                            {
+                                "key": "noiseScale",
+                                "label": { "en_US": "Noise Scale", "zh_TW": "噪聲縮放" },
+                                "description": {
+                                    "en_US": "Organic Noise blob size (lower = larger patches).",
+                                    "zh_TW": "有機噪聲區塊大小（越小斑塊越大）。"
+                                },
+                                "min": 0.05, "max": 1.0, "step": 0.01, "format": "%.2f"
+                            }
+                        ]
+                    },
+                    {
+                        "title": { "en_US": "Vertical Gradient", "zh_TW": "垂直漸層" },
+                        "options": [
+                            {
+                                "key": "gradientStartY",
+                                "label": { "en_US": "Gradient Start Y", "zh_TW": "漸層起始 Y" },
+                                "min": -64, "max": 320, "step": 1
+                            },
+                            {
+                                "key": "gradientEndY",
+                                "label": { "en_US": "Gradient End Y", "zh_TW": "漸層結束 Y" },
+                                "min": -64, "max": 320, "step": 1
+                            }
+                        ]
+                    },
+                    {
+                        "title": { "en_US": "General", "zh_TW": "一般" },
+                        "options": [
+                            {
+                                "key": "showFeedback",
+                                "label": { "en_US": "Toggle Feedback", "zh_TW": "切換提示" }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

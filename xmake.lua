@@ -3,7 +3,7 @@ add_rules("mode.debug", "mode.release")
 add_repositories("levimc-repo https://github.com/LiteLDev/xmake-repo.git")
 
 option("target_type")
-    set_default("server")
+    set_default("client")
     set_showmenu(true)
     set_values("server", "client")
 option_end()
@@ -19,9 +19,10 @@ if not has_config("vs_runtime") then
     set_runtimes("MD")
 end
 
-target("my-mod") -- Change this to your mod name.
+target("shifted") -- Change this to your mod name.
     add_rules("@levibuildscript/linkrule")
-    add_rules("@levibuildscript/modpacker")
+    add_rules("@levibuildscript/modpacker", {modVersion = "0.2.0"})
+    set_version("0.2.0")
     if is_plat("windows") then
         add_defines("NOMINMAX", "UNICODE", "_HAS_CXX23=1")
         set_exceptions("none") -- To avoid conflicts with /EHa.
@@ -47,7 +48,12 @@ target("my-mod") -- Change this to your mod name.
     set_symbols("debug")
     add_headerfiles("src/**.h")
     add_files("src/**.cpp")
-    add_includedirs("src")
+    add_includedirs("src", "third_party")
+    after_build(function (target)
+        local outdir = path.join(os.projectdir(), "bin", target:name())
+        os.mkdir(outdir)
+        os.cp(path.join(os.projectdir(), "modmenu.json"), path.join(outdir, "modmenu.json"))
+    end)
     if is_config("target_type", "server") then
     --  add_includedirs("src-server")
     --  add_files("src-server/**.cpp")

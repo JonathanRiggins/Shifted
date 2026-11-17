@@ -1,0 +1,8 @@
+---
+description: LeviLamina C++23 Client Modding Guidelines
+globs: ["src/**/*.cpp", "src/**/*.h", "xmake.lua"]
+---
+- Target platform is **Minecraft Bedrock Windows Client** (`--target_type=client`), not Bedrock Dedicated Server (BDS).
+- Use C++23 standards with `NOMINMAX`, `UNICODE`, and `_HAS_CXX23=1`.
+- Build system is XMake; output binaries are packaged into `bin/<ModName>/`.
+- Avoid server-only APIs or assuming dedicated server lifecycle events unless guarded for client compatibility.
