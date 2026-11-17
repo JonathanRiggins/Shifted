@@ -1,5 +1,5 @@
 format = 4
-id = "github.com/LiteLDev/shifted"
+id = "github.com/JonathanRiggins/Shifted"
 version = "0.2.0"
 
 [info]
@@ -8,32 +8,18 @@ description = "Client hotbar shuffle with weighted, noise, gradient, and checker
 tags = ["client", "hotbar", "quality-of-life", "building"]
 logo = ""
 
-# The default variant has an entry for each side: the server build for servers and the client
-# build for clients, so the mod is installed as "<id>" on either side.
-
-[[variants.""]]
-side = "server"
-platform = "win-x64"
-
-[variants."".deps]
-"github.com/LiteLDev/LeviLamina" = "26.60.*"
-
-[[variants."".assets]]
-type = "zip"
-urls = ["https://{{id}}/releases/download/v{{version}}/shifted-server-windows-x64.zip"]
-place = [{ src = "shifted/", dest = "mods/shifted/" }]
+# Client-only mod. Asset names match .github/workflows/release.yml
+# (${{ github.event.repository.name }}-${target_type}-windows-x64.zip).
 
 [[variants.""]]
 side = "client"
 platform = "win-x64"
 
 [variants."".deps]
-# The bare id, not "#client": a lip.toml dependency is never rewritten, and lip.toml releases of
-# LeviLamina have no "client" variant. The range starts above 26.60.6, the last tooth.json release,
-# because the "" variant of a tooth.json release is the server build.
+# Bare LeviLamina id (not "#client"). Range starts above 26.60.6, the last tooth.json release.
 "github.com/LiteLDev/LeviLamina" = ">26.60.6 <26.61.0"
 
 [[variants."".assets]]
 type = "zip"
-urls = ["https://{{id}}/releases/download/v{{version}}/shifted-client-windows-x64.zip"]
+urls = ["https://{{id}}/releases/download/v{{version}}/Shifted-client-windows-x64.zip"]
 place = [{ src = "shifted/", dest = "mods/shifted/" }]

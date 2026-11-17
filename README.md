@@ -1,30 +1,72 @@
-# LeviLamina Mod Template
+# Shifted
 
-> [!WARNING]
-> Remember to change the [LICENSE](LICENSE) file when you use this template
+A **LeviLamina** Minecraft Bedrock **client** mod that shuffles your hotbar after placing blocks — with weighted random, organic noise, vertical gradient, and checkerboard selection modes.
 
-Mod Template for LeviLamina
+Press **R** in-world to toggle Hotbar Shuffle on/off (key is configurable).
 
-## Usage
+## Features
 
-For detailed instructions, see the [LeviLamina Documentation](https://docs.levimc.org/LeviLamina/developer_guides/tutorials/create_your_first_mod/)
+- **Toggle** — enable/disable shuffle without leaving the world
+- **Slot weights** — per-hotbar weights; set a slot to `0` to lock it out of the palette
+- **Ignore non-full blocks** — optionally skip slabs, stairs, doors, etc.
+- **Selection modes**
+  - **Weighted Random** — pick the next slot by weight after each place
+  - **Organic Noise** — coherent blobs from world position (noise scale controls patch size)
+  - **Vertical Gradient** — band by Y between configurable start/end heights
+  - **Checkerboard** — deterministic `(x + y + z)` pattern
+- **No-repeat** — avoid the same slot twice in a row when 3+ slots are eligible
+- **Clump / batch size** — keep the chosen slot for N placements
+- **ModMenuBE** — in-game settings UI (optional dependency for config UI)
 
-1. Generate a new repository from this template
-2. Clone the new repository
-3. Change the mod name and the expected LeviLamina version in `xmake.lua`
-4. Update `lip.toml` (the [lip](https://github.com/LiteLDev/lip) package of your mod): set `id` to your repository path, `version` to the version you will release (the release tag without the leading `v`), `[info]`, the LeviLamina version ranges (the client entry depends on the bare LeviLamina id with a range above its last tooth.json release, 26.60.6; see the comment in `lip.toml`), the asset file names (the release workflow uploads `<repository name>-server-windows-x64.zip` and `<repository name>-client-windows-x64.zip`) and the mod directory (the target name in `xmake.lua`)
-5. Add your code.
-6. Run `xmake f -y -p windows -a x64 -m release` in the root of the repository
-7. Run `xmake` to build the mod.
+Works with click and hold-to-place in survival and creative.
 
-After a successful build, you will find mod in `bin/`
+## Requirements
 
-## Contributing
+- Minecraft Bedrock **Windows** client
+- [LeviLamina](https://github.com/LiteLDev/LeviLamina) **client** build matching the version range in [`lip.toml`](lip.toml) (currently `26.60.x`)
+- Optional: [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) for the settings screen
 
-Ask questions by creating an issue.
+## Install
 
-PRs accepted.
+1. Install LeviLamina for your Bedrock client instance (e.g. via LeviLauncher).
+2. Download the **client** zip from the [latest release](https://github.com/JonathanRiggins/Shifted/releases/latest).
+3. Extract so you have `mods/shifted/` containing `shifted.dll`, `manifest.json`, and `modmenu.json`.
+4. Launch the game, press **R** to toggle shuffle, and open Mod Menu to tweak modes/weights if ModMenuBE is installed.
+
+### lip (optional)
+
+```bash
+lip install github.com/JonathanRiggins/Shifted
+```
+
+## Build from source
+
+```bash
+xmake f -y -p windows -a x64 -m release --target_type=client
+xmake -y
+```
+
+Output: `bin/shifted/` (`shifted.dll`, `manifest.json`, `modmenu.json`).
+
+## Config
+
+Settings are stored under the mod config directory (and editable via ModMenuBE). Highlights:
+
+| Setting | Description |
+| --- | --- |
+| Slot weights 1–9 | `0` = locked; higher = more likely / larger territory |
+| Selection mode | Weighted / Organic Noise / Vertical Gradient / Checkerboard |
+| Noise scale | Organic Noise only — lower = larger blobs |
+| Gradient start/end Y | Vertical Gradient band range (buttons can set from player Y) |
+| Clump size | Keep the same slot for N places |
+| No-repeat | Skip immediate repeats when 3+ slots are eligible |
+
+## Acknowledgments
+
+This mod was created with the assistance of AI (Cursor).
+
+Built on [LeviLamina](https://github.com/LiteLDev/LeviLamina). Settings UI integrates with [ModMenuBE](https://github.com/AFAlimru/ModMenuBE) when present.
 
 ## License
 
-CC0-1.0 © LeviMC(LiteLDev)
+[CC0 1.0](LICENSE) — public domain dedication.
